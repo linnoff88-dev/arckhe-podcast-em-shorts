@@ -1,0 +1,45 @@
+python3 -m unittest discover -s tests -v
+Código de saída: 1
+35 passaram; 1 falhou: fixture mao7 com título y=12 fora do topo seguro y=192.
+Ver docs/DUVIDAS.md. ResourceWarning omitidos.
+
+test_doutor (test_pes.T00Doutor.test_doutor) ... ok
+test_a_novo_recusa_repetido (test_pes.T01Fluxo.test_a_novo_recusa_repetido) ... ok
+test_b_palavras (test_pes.T01Fluxo.test_b_palavras) ... ok
+test_c_candidatos (test_pes.T01Fluxo.test_c_candidatos) ... ok
+test_d_layout_tela_camera (test_pes.T01Fluxo.test_d_layout_tela_camera) ... ok
+test_e_render_e_checagens (test_pes.T01Fluxo.test_e_render_e_checagens) ... ok
+test_f_revisao_e_exportar (test_pes.T01Fluxo.test_f_revisao_e_exportar) ... ok
+test_checar_conteudo_meio_da_frase (test_pes.T02Candidatos.test_checar_conteudo_meio_da_frase) ... ok
+test_melhor_trecho_e_alertas (test_pes.T02Candidatos.test_melhor_trecho_e_alertas) ... ok
+test_bom (test_pes.T03Gancho.test_bom) ... ok
+test_ruim (test_pes.T03Gancho.test_ruim) ... ok
+test_preto_silencio_e_resolucao (test_pes.T04QuadrosSinteticos.test_preto_silencio_e_resolucao) ... ok
+test_numeracao_r200 (test_pes.T05Regras.test_numeracao_r200) ... ok
+test_codigo_nao_publica (test_pes.T06SemRede.test_codigo_nao_publica) ... ok
+test_marca_sem_cor_fixa_no_codigo (test_pes.T06SemRede.test_marca_sem_cor_fixa_no_codigo) ... ok
+test_comeca_no_meio_da_frase (test_rodada4.TEscolha.test_comeca_no_meio_da_frase) ... ok
+test_depende_da_tela (test_rodada4.TEscolha.test_depende_da_tela) ... ok
+test_nome_nao_dispara_em_inicio_de_frase (test_rodada4.TEscolha.test_nome_nao_dispara_em_inicio_de_frase) ... ok
+test_nota_separa_denso_de_vazio (test_rodada4.TEscolha.test_nota_separa_denso_de_vazio) ... ok
+test_arquivo_quebrado_recusa (test_rodada4.TTranscricaoReal.test_arquivo_quebrado_recusa) ... ok
+test_palavra_com_duracao_zero (test_rodada4.TTranscricaoReal.test_palavra_com_duracao_zero) ... ok
+test_legenda_logo_abaixo_do_queixo_reprova (test_rodada5.TMao.test_legenda_logo_abaixo_do_queixo_reprova) ... ok
+test_legenda_no_rosto_de_verdade_ainda_reprova (test_rodada5.TMao.test_legenda_no_rosto_de_verdade_ainda_reprova) ... ok
+test_mao_apontando_nao_reprova (test_rodada5.TMao.test_mao_apontando_nao_reprova) ... FAIL
+test_checagens (test_rodada6.TCabecaNoTopo.test_checagens) ... ok
+test_layout_tela_camera (test_rodada6.TCabecaNoTopo.test_layout_tela_camera) ... ok
+test_recorte_nunca_sai_da_webcam (test_rodada6.TCabecaNoTopo.test_recorte_nunca_sai_da_webcam) ... ok
+test_marca_topo_10_por_cento (test_rodada8.TAreaSegura.test_marca_topo_10_por_cento) ... ok
+test_titulo_fora_da_faixa_do_app (test_rodada8.TAreaSegura.test_titulo_fora_da_faixa_do_app) ... ok
+test_transcrever_nao_depende_de_pyav (test_rodada8.TSemPyAV.test_transcrever_nao_depende_de_pyav) ... ok
+test_checagem_passa (test_visual.TVisual.test_checagem_passa) ... ok
+test_legenda_tamanho (test_visual.TVisual.test_legenda_tamanho) ... ok
+test_rosto_grande_e_inteiro_em_cima (test_visual.TVisual.test_rosto_grande_e_inteiro_em_cima) ... ok
+test_tela_preenche_metade_de_baixo (test_visual.TVisual.test_tela_preenche_metade_de_baixo) ... ok
+test_titulo_grande (test_visual.TVisual.test_titulo_grande) ... ok
+test_webcam_preenche_metade_de_cima (test_visual.TVisual.test_webcam_preenche_metade_de_cima) ... ok
+
+Ran 36 tests in 131.541s
+
+FAILED (failures=1)
