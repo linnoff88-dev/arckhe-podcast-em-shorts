@@ -1,6 +1,6 @@
 ï»¿# podcast-em-shorts
 
-[![Sua live vira shorts](guia/assets/banner.jpg)](https://inematds.github.io/podcast-em-shorts/guia/)
+[![Sua live vira shorts](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,12 +10,12 @@ O podcast-em-shorts êÂ© um kit gratuito, em Python, que transforma uma grav
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/podcast-em-shorts/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## ComeêÂ§o rêÂ¡pido
 
 ```bash
-git clone https://github.com/inematds/podcast-em-shorts
+git clone https://github.com/linnoff88-dev/podcast-em-shorts
 cd podcast-em-shorts
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt faster-whisper
@@ -63,7 +63,7 @@ Fonte Montserrat sob a SIL Open Font License (`marca/fontes/OFL.txt`). Detector 
 
 ---
 
-Feito pelo [INEMA.CLUB](https://inema.club) ê¢â¬â IA na prêÂ¡tica, de graêÂ§a.
+Feito pelo [ARCKHÉ AI](https://ARCKHÉ AI) ê¢â¬â IA na prêÂ¡tica, de graêÂ§a.
 
 ---
 

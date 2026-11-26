@@ -1,6 +1,6 @@
 # podcast-em-shorts
 
-[![Your livestream becomes shorts](guia/assets/banner-en.jpg)](https://inematds.github.io/podcast-em-shorts/guia/en/)
+[![Your livestream becomes shorts](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ podcast-em-shorts is a free Python toolkit that turns a long recording (podcast,
 
 ## 📖 User guide
 
-Full guide (landing page + step-by-step instructions): **https://inematds.github.io/podcast-em-shorts/guia/en/**
+Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ## Quick start
 
 ```bash
-git clone https://github.com/inematds/podcast-em-shorts
+git clone https://github.com/linnoff88-dev/podcast-em-shorts
 cd podcast-em-shorts
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt faster-whisper
@@ -63,4 +63,4 @@ Montserrat font under the SIL Open Font License (`marca/fontes/OFL.txt`). YuNet 
 
 ---
 
-Made by [INEMA.CLUB](https://inema.club) — practical AI, free of charge.
+Made by [ARCKHÉ AI](https://ARCKHÉ AI) — practical AI, free of charge.

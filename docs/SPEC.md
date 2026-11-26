@@ -1,6 +1,6 @@
 # SPEC — podcast-em-shorts (contrato para quem implementa)
 
-Kit aberto do INEMA.CLUB: **um episódio longo (podcast, live, entrevista, aula gravada) entra; shorts 9:16 prontos para revisar saem.**
+Kit aberto do ARCKHÉ AI: **um episódio longo (podcast, live, entrevista, aula gravada) entra; shorts 9:16 prontos para revisar saem.**
 Roda em Linux (e Mac) com Python 3.10+, ffmpeg e OpenCV. Nada é publicado sozinho: o kit só gera, checa e organiza; quem aprova é a pessoa.
 
 ## Regras do projeto (nêo negociáveis)
@@ -19,7 +19,7 @@ Roda em Linux (e Mac) com Python 3.10+, ffmpeg e OpenCV. Nada é publicado sozin
 ```
 pes.py                      # CLI único:  python3 pes.py <subcomando> ...
 pes/                        # pacote: um módulo por subcomando + util
-marca/marca.json            # marca padrêo INEMA (ver abaixo)
+marca/marca.json            # marca padrêo ARCKHÉ (ver abaixo)
 marca/fontes/               # Montserrat-Black.ttf + OFL.txt
 regras/REGRAS.md            # regras do kit (R1..R40 no máximo), cada uma com "Por quê" e "Quem checa"
 regras/MINHAS-REGRAS.md     # regras da pessoa, começam em R200 (criado vazio com cabeçalho)
@@ -33,11 +33,11 @@ requirements.txt            # opencv-python-headless, numpy, pillow; faster-whis
 Episódio: `episodios/<ep>/raw/video.mp4`, `episodios/<ep>/ep.json`, `work/`, `clips/`, `revisao.json`, `aprovados/`.
 `<ep>` só `[a-z0-9-]+`. Todo subcomando aceita `--raiz <dir>` (padrêo: pasta do pes.py) para achar `episodios/`, `marca/` e `regras/`.
 
-## marca/marca.json (padrêo INEMA)
+## marca/marca.json (padrêo ARCKHÉ)
 
 ```json
 {
-  "nome": "INEMA.CLUB", "arroba": "@inema.club",
+  "nome": "ARCKHÉ AI", "arroba": "@ARCKHÉ AI",
   "cores": {"fundo": "#0c0c10", "texto": "#FFFFFF", "destaque": "#FACC15", "contorno": "#000000"},
   "fonte": "marca/fontes/Montserrat-Black.ttf",
   "legenda": {"max_palavras": 3, "max_caracteres": 22, "tamanho": 72, "contorno": 8},
@@ -55,7 +55,7 @@ Cria a estrutura e copia (ou faz hardlink) o vídeo em `raw/video.mp4`. Grava `e
 
 ### `transcrever <ep> [--modelo large-v3] [--idioma pt] [--de-json <arquivo>]`
 Gera `work/palavras.json`: lista `[{"i":0,"w":"Olá,","s":0.12,"e":0.40}, ...]` (i sequencial, s<e, ordem crescente).
-`--de-json` importa um JSON de segmentos com `words` (`[{"start","end","text","words":[{"word","start","end"}]}]`, formato do faster-whisper/inemavox) sem precisar de GPU. Sem `--de-json`, usa faster-whisper se instalado; se nêo, sai 2 com a dica de instalar ou importar.
+`--de-json` importa um JSON de segmentos com `words` (`[{"start","end","text","words":[{"word","start","end"}]}]`, formato do faster-whisper/ARCKHÉvox) sem precisar de GPU. Sem `--de-json`, usa faster-whisper se instalado; se nêo, sai 2 com a dica de instalar ou importar.
 
 ### `candidatos <ep> [--top 12] [--json]`
 Lê `palavras.json`, quebra em frases (pontuaçêo final `. ? !` e pausas > 0,8 s) e monta trechos **contínuos** de frases inteiras com duraçêo entre `duracao.min` e `duracao.max`.
