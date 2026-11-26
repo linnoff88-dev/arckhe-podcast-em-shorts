@@ -1,4 +1,4 @@
-"""Recorte de tela guiado por diferenças, sem movimento quando não há atividade."""
+"""Recorte de tela guiado por diferenças, sem movimento quando nêo há atividade."""
 import cv2
 import numpy as np
 
@@ -20,7 +20,7 @@ def analisar_tela(video, caixa, quantidade=32):
     finally:
         cap.release()
     # Barra inferior: faixa persistente, uniforme na maioria das colunas,
-    # com uma fronteira horizontal forte. Não confundir fundo escuro com barra.
+    # com uma fronteira horizontal forte. Nêo confundir fundo escuro com barra.
     pilha = np.asarray([q for _, q in amostras], dtype=float)
     med = np.median(pilha, axis=0)
     candidatos = []
@@ -37,7 +37,7 @@ def analisar_tela(video, caixa, quantidade=32):
     anterior, centro, trilha, ultimo_t = None, np.array([w/2, h/2]), [], 0
     for t, mini in amostras:
         gray = cv2.cvtColor(mini, cv2.COLOR_BGR2GRAY)[:max(1, round(240*h/original_h)), :]
-        # A atividade é medida na área útil; ruído de compressão é descartado.
+        # A atividade é medida na área útil; ruído de compressêo é descartado.
         gray = cv2.resize(gray, (320, 240))
         if anterior is not None:
             dif = cv2.absdiff(gray, anterior).astype(float)

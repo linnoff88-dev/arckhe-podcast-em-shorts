@@ -1,4 +1,4 @@
-"""Amostragem distribuída, classificação e estimativa geométrica da webcam."""
+"""Amostragem distribuída, classificaçêo e estimativa geométrica da webcam."""
 
 import argparse
 import json
@@ -20,7 +20,7 @@ def retangulo_inteiro(x, y, w, h, largura, altura):
 def estimar_camera(face, largura, altura):
     """Reserva cabeça e ombros; webcams sobrepostas normalmente ancoram num canto.
 
-    É uma estimativa, não uma segmentação: uma captura com moldura incomum
+    É uma estimativa, nêo uma segmentaçêo: uma captura com moldura incomum
     precisa ser inspecionada antes de renderizar.
     """
     x, y, w, h = face
@@ -43,7 +43,7 @@ def analisar(video, forcar=None, quantidade=32):
         raise ValueError('Amostragem exige pelo menos 24 quadros.')
     captura = cv2.VideoCapture(str(video))
     if not captura.isOpened():
-        raise ValueError('Não foi possível abrir o vídeo.')
+        raise ValueError('Nêo foi possível abrir o vídeo.')
     largura = int(captura.get(cv2.CAP_PROP_FRAME_WIDTH))
     altura = int(captura.get(cv2.CAP_PROP_FRAME_HEIGHT))
     total = int(captura.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -87,7 +87,7 @@ def analisar(video, forcar=None, quantidade=32):
         tela = tela_sem_camera(camera, largura, altura)
         if tela[2] <= 0 or tela[3] <= 0:
             if forcar == 'tela+camera':
-                raise ValueError('Webcam ocupa todo o quadro; não sobra tela. Use --forcar camera.')
+                raise ValueError('Webcam ocupa todo o quadro; nêo sobra tela. Use --forcar camera.')
             modo, camera, tela = 'camera', None, None
     trilha_tela = []
     if tela and modo in ('tela', 'tela+camera'):

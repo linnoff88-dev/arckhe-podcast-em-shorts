@@ -1,4 +1,4 @@
-"""Consulta legível da transcrição, preservando índices para escolha manual."""
+"""Consulta legível da transcriçêo, preservando índices para escolha manual."""
 import math
 import unicodedata
 from .util import palavras, fim_frase
@@ -12,9 +12,9 @@ def normalizar(texto):
 def rodar(a):
     for limite in (a.de, a.ate):
         if limite is not None and (not math.isfinite(limite) or limite < 0):
-            raise ValueError('--de e --ate devem ser segundos finitos não negativos.')
+            raise ValueError('--de e --ate devem ser segundos finitos nêo negativos.')
     if a.de is not None and a.ate is not None and a.de > a.ate:
-        raise ValueError('--de não pode ser maior que --ate.')
+        raise ValueError('--de nêo pode ser maior que --ate.')
     pal = palavras(a)
     busca = normalizar(a.busca or '')
     inicio, exibidas = 0, 0

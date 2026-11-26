@@ -227,7 +227,7 @@
  {
   "start": 14.26,
   "end": 21.5,
-  "text": "Ou seja, você vai dando o nome e você vai descrevendo o que aquela instrução quer dizer.",
+  "text": "Ou seja, você vai dando o nome e você vai descrevendo o que aquela instruçêo quer dizer.",
   "words": [
    {
     "word": "Ou",
@@ -300,7 +300,7 @@
     "end": 19.44
    },
    {
-    "word": "instrução",
+    "word": "instruçêo",
     "start": 19.44,
     "end": 20.94
    },
@@ -391,7 +391,7 @@
  {
   "start": 27.86,
   "end": 29.78,
-  "text": "O Kumanos diz, na verdade não é.",
+  "text": "O Kumanos diz, na verdade nêo é.",
   "words": [
    {
     "word": "O",
@@ -419,7 +419,7 @@
     "end": 29.28
    },
    {
-    "word": "não",
+    "word": "nêo",
     "start": 29.28,
     "end": 29.56
    },

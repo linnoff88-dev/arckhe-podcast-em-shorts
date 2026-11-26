@@ -37,6 +37,6 @@ def rodar(a):
     na_raiz = Path.cwd().resolve() == RAIZ
     script = 'pes.py' if na_raiz else str(RAIZ / 'pes.py')
     destino = '.' if na_raiz and raiz(a) == RAIZ else str(raiz(a))
-    print('Revisão: ' + shlex.join([sys.executable, script, 'revisao', a.ep,
+    print('Revisêo: ' + shlex.join([sys.executable, script, 'revisao', a.ep,
                                     '--raiz', destino]))
     return 0 if all(r['quadros']['ok'] and r['conteudo']['ok'] for r in resumo) else 1

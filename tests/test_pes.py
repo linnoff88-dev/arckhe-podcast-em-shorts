@@ -1,4 +1,4 @@
-"""Testes congelados do podcast-em-shorts. NÃO editar para fazer passar: conserte o código.
+"""Testes congelados do podcast-em-shorts. NêO editar para fazer passar: conserte o código.
 
 Rodar: python3 -m unittest discover -s tests -v
 """
@@ -214,19 +214,19 @@ class T02Candidatos(unittest.TestCase):
         json.dump({"ep": "sint", "video": "raw/video.mp4", "duracao": 400, "largura": 1920, "altura": 1080, "fps": 30},
                   open(os.path.join(ep, "ep.json"), "w"))
         bom = [
-            "Você sabia que noventa por cento das empresas ainda faz isso à mão?",
-            "Mas na verdade o problema não é a ferramenta.",
+            "Você sabia que noventa por cento das empresas ainda faz isso à mêo?",
+            "Mas na verdade o problema nêo é a ferramenta.",
             "O problema é que ninguém mede o tempo que perde toda semana.",
             "Por exemplo, uma loja com três funcionários gasta doze horas só copiando pedidos.",
-            "Imagina isso no fim do mês, são quase cinquenta horas jogadas fora.",
+            "Imagina isso no fim do mês, sêo quase cinquenta horas jogadas fora.",
             "Ou seja, a primeira coisa é medir antes de automatizar.",
         ]
         ruim = [
-            "Então, como eu falei lá atrás, isso aí é aquela coisa.",
+            "Entêo, como eu falei lá atrás, isso aí é aquela coisa.",
             "E aí a gente vai vendo como fica, né, e vai indo.",
             "Se inscreve no canal e deixa o like que ajuda muito.",
             "Tipo, é isso aí, vai ficando e a gente vai seguindo do jeito que dá.",
-            "Comenta aí embaixo o que você achou e link na descrição.",
+            "Comenta aí embaixo o que você achou e link na descriçêo.",
             "E aí depois a gente volta nisso em outro momento com mais calma.",
         ]
         enchimento = ["Hoje a conversa segue com outros temas da semana e alguns recados rápidos."] * 4
@@ -270,12 +270,12 @@ class T02Candidatos(unittest.TestCase):
 
 class T03Gancho(unittest.TestCase):
     def test_bom(self):
-        p = run("gancho", "--falado", "Você perde doze horas por semana copiando pedidos à mão.",
+        p = run("gancho", "--falado", "Você perde doze horas por semana copiando pedidos à mêo.",
                 "--titulo", "12 horas jogadas fora", "--json", check=0)
         self.assertTrue(json.loads(p.stdout)["passa"])
 
     def test_ruim(self):
-        p = run("gancho", "--falado", "Então, né, tipo assim, é aquela coisa que a gente estava falando antes e tal",
+        p = run("gancho", "--falado", "Entêo, né, tipo assim, é aquela coisa que a gente estava falando antes e tal",
                 "--titulo", "uma coisa que eu queria falar sobre aquilo...", "--json")
         self.assertEqual(p.returncode, 1)
         r = json.loads(p.stdout)

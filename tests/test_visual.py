@@ -1,4 +1,4 @@
-"""Testes visuais congelados (rodada 3). NÃO editar para fazer passar."""
+"""Testes visuais congelados (rodada 3). NêO editar para fazer passar."""
 import json
 import os
 import subprocess

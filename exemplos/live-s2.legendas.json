@@ -69,7 +69,7 @@
     {
       "s": 6.419999999999959,
       "e": 7.319999999999993,
-      "texto": "missão, o que",
+      "texto": "missêo, o que",
       "caixa": [
         260,
         974,
@@ -91,7 +91,7 @@
     {
       "s": 8.079999999999984,
       "e": 10.17999999999995,
-      "texto": "fazendo? Então, se",
+      "texto": "fazendo? Entêo, se",
       "caixa": [
         161,
         974,
@@ -135,7 +135,7 @@
     {
       "s": 16.19999999999999,
       "e": 17.339999999999975,
-      "texto": "Você não toca",
+      "texto": "Você nêo toca",
       "caixa": [
         252,
         974,
@@ -190,7 +190,7 @@
     {
       "s": 22.339999999999975,
       "e": 23.779999999999973,
-      "texto": "Então, com agentes,",
+      "texto": "Entêo, com agentes,",
       "caixa": [
         130,
         974,

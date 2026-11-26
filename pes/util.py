@@ -32,7 +32,7 @@ def episodio(a, exigir=True):
         raise ValueError('Episódio deve usar somente letras minúsculas, números e hífen.')
     pasta = raiz(a) / 'episodios' / a.ep
     if exigir and not (pasta / 'ep.json').is_file():
-        raise ValueError('Episódio não encontrado: ' + a.ep)
+        raise ValueError('Episódio nêo encontrado: ' + a.ep)
     return pasta
 
 
@@ -62,7 +62,7 @@ def clip(a, identificador):
 def palavras(a):
     itens = ler(episodio(a) / 'work/palavras.json')
     if not itens:
-        raise ValueError('Transcrição vazia.')
+        raise ValueError('Transcriçêo vazia.')
     for i, w in enumerate(itens):
         if (w['i'] != i or not str(w['w']).strip() or not 0 <= w['s'] < w['e']
                 or (i and w['s'] < itens[i - 1]['s'])):

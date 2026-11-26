@@ -1,24 +1,24 @@
-"""Frases inteiras e sinais editoriais explicáveis; não prevê audiência."""
+"""Frases inteiras e sinais editoriais explicáveis; nêo prevê audiência."""
 import json
 import re
 from .util import episodio, marca, palavras, fim_frase, salvar
 
-MULETAS = {'então', 'né', 'tipo', 'aí', 'é', 'bom', 'e'}
+MULETAS = {'entêo', 'né', 'tipo', 'aí', 'é', 'bom', 'e'}
 PADROES = {
     'numero': r'\b(?:\d+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|mil)\b',
     'voce': r'\b(?:você|seu|sua|teu)\b',
     'virada': r'\b(?:mas|só que|na verdade|o problema é|ninguém fala|o segredo)\b',
     'pergunta': r'\?',
-    'veredito': r'\b(?:ou seja|resumindo|a lição|no fim das contas|portanto)\b',
+    'veredito': r'\b(?:ou seja|resumindo|a liçêo|no fim das contas|portanto)\b',
     'exemplo': r'\b(?:por exemplo|imagina|olha isso|vou mostrar)\b',
 }
 ALERTAS = {
     'referencia_atras': r'\b(?:como eu falei|como eu disse|lá atrás|ontem|na live passada)\b',
-    'depende_tela': (r'\b(?:vocês estão vendo|olha isso aqui|deixa eu (?:ver|abrir)|' 
+    'depende_tela': (r'\b(?:vocês estêo vendo|olha isso aqui|deixa eu (?:ver|abrir)|' 
                      r'clica aqui|essa imagem aqui|vamos dar uma olhada|tá aqui|isso aqui|'
                      r'olha só|(?:queria|quero|vou|posso) mostrar|tenho que dar uma olhada|'
                      r'aqui no chat|mensagens aqui)\b'),
-    'chamada': r'\b(?:se inscreve|inscreva|link na descrição|comenta aí|deixa o like)\b',
+    'chamada': r'\b(?:se inscreve|inscreva|link na descriçêo|comenta aí|deixa o like)\b',
 }
 
 
@@ -41,7 +41,7 @@ def sinais(texto):
 
 
 def pontuar(texto, duracao, bons, ruins):
-    # Cada sinal conta no máximo uma vez por frase: repetição não infla a nota.
+    # Cada sinal conta no máximo uma vez por frase: repetiçêo nêo infla a nota.
     frases = [f for f in re.split(r'(?<=[.!?])\s+', texto) if f.strip()]
     pesos = dict(numero=2.5, voce=.7, virada=3.5, pergunta=1., veredito=3., exemplo=1.)
     carga = sum(pesos[k] * sum(bool(re.search(p, f, re.I)) for f in frases)
@@ -102,5 +102,5 @@ def rodar(a):
                   f"{c['s']:.2f}–{c['e']:.2f}s  nota {c['nota']:.1f}  "
                   + ', '.join(c['alertas']) + '\n  ' + c['texto'])
         if not resultado:
-            print('Nenhum trecho dentro da duração da marca.')
+            print('Nenhum trecho dentro da duraçêo da marca.')
     return 0

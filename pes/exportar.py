@@ -22,7 +22,7 @@ def rodar(a):
         sugestao = re.sub(r'(?:https?://|www\.)\S+', '', c['titulo'] + '\n' + texto).strip()
         shutil.copy2(origem, destino / origem.name)
         (destino / (c['id'] + '.txt')).write_text(
-            c['titulo'] + '\n\nTexto falado:\n' + texto + '\n\nSugestão de legenda de post:\n'
+            c['titulo'] + '\n\nTexto falado:\n' + texto + '\n\nSugestêo de legenda de post:\n'
             + sugestao + '\n', encoding='utf-8')
         print('Exportado:', c['id'], destino)
     return 0

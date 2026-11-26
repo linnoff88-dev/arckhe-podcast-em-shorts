@@ -7,7 +7,7 @@ from .util import episodio, ler, salvar
 
 def normalizar(segmentos):
     if not isinstance(segmentos, list):
-        raise ValueError('Transcrição deve conter uma lista de segmentos.')
+        raise ValueError('Transcriçêo deve conter uma lista de segmentos.')
     brutas = []
     for segmento in segmentos:
         if not isinstance(segmento, dict) or not isinstance(segmento.get('words'), list):
@@ -26,7 +26,7 @@ def normalizar(segmentos):
         except (KeyError, TypeError, ValueError, AttributeError):
             invalidas += 1
     if not validas or invalidas > len(brutas) / 2:
-        raise ValueError('Transcrição sem palavras ou com maioria inválida.')
+        raise ValueError('Transcriçêo sem palavras ou com maioria inválida.')
     corrigidas, out, piso = 0, [], 0.
     for i, w in enumerate(validas):
         s, e = w['s'], w['e']
@@ -62,14 +62,14 @@ def rodar(a):
             capture_output=True, check=True, timeout=600)
         amostras = np.frombuffer(audio.stdout, dtype='<f4').copy()
         if not amostras.size or not np.isfinite(amostras).all():
-            raise ValueError('Áudio vazio ou inválido após extração com ffmpeg.')
+            raise ValueError('Áudio vazio ou inválido após extraçêo com ffmpeg.')
         segs, _ = motor.transcribe(amostras, language=a.idioma,
                                   word_timestamps=True)
         segmentos = [{'words': [{'word': w.word, 'start': w.start, 'end': w.end}
                                 for w in (s.words or [])]} for s in segs]
     out, corrigidas, invalidas = normalizar(segmentos)
     salvar(pasta / 'work/palavras.json', out)
-    print('Transcrição:', len(out), 'palavras')
+    print('Transcriçêo:', len(out), 'palavras')
     print(corrigidas, 'palavras corrigidas')
     if invalidas:
         print(invalidas, 'palavras inválidas descartadas')

@@ -1,18 +1,18 @@
-﻿# podcast-em-shorts
+ï»¿# podcast-em-shorts
 
 [![Sua live vira shorts](guia/assets/banner.jpg)](https://inematds.github.io/podcast-em-shorts/guia/)
 
-**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
+**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
-## O que Ã©
+## O que êÂ©
 
-O podcast-em-shorts Ã© um kit gratuito, em Python, que transforma uma gravaÃ§Ã£o longa (podcast, live, entrevista ou aula) em vÃ­deos curtos verticais. Ele lÃª a transcriÃ§Ã£o, aponta os trechos que se entendem sozinhos, corta em 9:16 com o rosto ampliado e a tela embaixo, escreve a legenda palavra a palavra e confere cada quadro. Serve para quem grava muito e nÃ£o tem tempo de editar. VocÃª precisa de um computador com Python e ffmpeg; nenhuma conta, chave ou serviÃ§o pago.
+O podcast-em-shorts êÂ© um kit gratuito, em Python, que transforma uma gravaêÂ§êÂ£o longa (podcast, live, entrevista ou aula) em vêÂ­deos curtos verticais. Ele lêÂª a transcriêÂ§êÂ£o, aponta os trechos que se entendem sozinhos, corta em 9:16 com o rosto ampliado e a tela embaixo, escreve a legenda palavra a palavra e confere cada quadro. Serve para quem grava muito e nêÂ£o tem tempo de editar. VocêÂª precisa de um computador com Python e ffmpeg; nenhuma conta, chave ou serviêÂ§o pago.
 
-## ðŸ“– Guia de uso
+## ê°Å¸ââ Guia de uso
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/podcast-em-shorts/guia/**
 
-## ComeÃ§o rÃ¡pido
+## ComeêÂ§o rêÂ¡pido
 
 ```bash
 git clone https://github.com/inematds/podcast-em-shorts
@@ -22,15 +22,15 @@ python3 -m venv .venv
 .venv/bin/python pes.py doutor
 .venv/bin/python pes.py novo minha-live --video /caminho/da/live.mp4
 .venv/bin/python pes.py tudo minha-live --modelo small --idioma pt
-.venv/bin/python pes.py revisao minha-live      # aprove na pÃ¡gina que abrir
-.venv/bin/python pes.py exportar minha-live     # copia sÃ³ os aprovados
+.venv/bin/python pes.py revisao minha-live      # aprove na pêÂ¡gina que abrir
+.venv/bin/python pes.py exportar minha-live     # copia sêÂ³ os aprovados
 ```
 
 ## Comandos
 
 `doutor`, `novo`, `transcrever`, `corrigir`, `palavras`, `candidatos`, `escolher`, `gancho`, `layout`, `render`, `checar-quadros`, `checar-conteudo`, `revisao`, `regra`, `exportar`, `tudo`. Cada um tem `--help`.
 
-Para encontrar os Ã­ndices usados na escolha manual:
+Para encontrar os êÂ­ndices usados na escolha manual:
 
 ```bash
 .venv/bin/python pes.py palavras minha-live --de 540 --ate 600 --busca "liberdade"
@@ -39,32 +39,32 @@ Para encontrar os Ã­ndices usados na escolha manual:
 
 `palavras <ep> [--de <segundos>] [--ate <segundos>] [--busca <texto>]`
 mostra frases inteiras que cruzam o intervalo (limites inclusivos). A busca
-ignora maiÃºsculas e acentos e combina com os filtros de tempo; todos sÃ£o opcionais.
-Cada linha traz o Ã­ndice inicial, o tempo inicial e o Ã­ndice final:
-`[1239] 09:27.7  A IA constrÃ³i um paraÃ­so material.[1246]`.
-Os Ã­ndices comeÃ§am em zero e os extremos de `--ajustar` sÃ£o inclusivos.
-`candidatos` tambÃ©m mostra `ini` e `fim` na tabela legÃ­vel.
+ignora maiêÂºsculas e acentos e combina com os filtros de tempo; todos sêÂ£o opcionais.
+Cada linha traz o êÂ­ndice inicial, o tempo inicial e o êÂ­ndice final:
+`[1239] 09:27.7  A IA constrêÂ³i um paraêÂ­so material.[1246]`.
+Os êÂ­ndices comeêÂ§am em zero e os extremos de `--ajustar` sêÂ£o inclusivos.
+`candidatos` tambêÂ©m mostra `ini` e `fim` na tabela legêÂ­vel.
 
-`tudo` imprime o comando de revisÃ£o usando o mesmo interpretador em execuÃ§Ã£o
+`tudo` imprime o comando de revisêÂ£o usando o mesmo interpretador em execuêÂ§êÂ£o
 (inclusive o da venv), com `pes.py` relativo quando executado na raiz do kit.
-`revisao` imprime o endereÃ§o e a dica para acesso pelo celular: rode com
+`revisao` imprime o endereêÂ§o e a dica para acesso pelo celular: rode com
 `--host 0.0.0.0` e use o IP deste computador na mesma rede, mantendo a porta exibida.
 
-- **Nada Ã© publicado pelo kit.** Ele gera, checa e organiza; vocÃª aprova.
-- Marca (cores, fonte, legenda, duraÃ§Ã£o, quantidade) em `marca/marca.json`.
+- **Nada êÂ© publicado pelo kit.** Ele gera, checa e organiza; vocêÂª aprova.
+- Marca (cores, fonte, legenda, duraêÂ§êÂ£o, quantidade) em `marca/marca.json`.
 - Regras do kit em `regras/REGRAS.md`; as suas, a partir da R200, em `regras/MINHAS-REGRAS.md`.
 - Skill para Claude Code / Codex em `skill/podcast-em-shorts/`.
 - Exemplos reais em `exemplos/` (3 shorts de uma live de 57 min).
 - Testes: `python3 -m unittest discover -s tests -v`.
 
-Detalhes tÃ©cnicos: [docs/SPEC.md](docs/SPEC.md) e [docs/IMPLEMENTACAO.md](docs/IMPLEMENTACAO.md).
+Detalhes têÂ©cnicos: [docs/SPEC.md](docs/SPEC.md) e [docs/IMPLEMENTACAO.md](docs/IMPLEMENTACAO.md).
 
-Fonte Montserrat sob a SIL Open Font License (`marca/fontes/OFL.txt`). Detector de rosto YuNet (OpenCV Zoo), baixado na primeira execuÃ§Ã£o.
-
----
-
-Feito pelo [INEMA.CLUB](https://inema.club) â€” IA na prÃ¡tica, de graÃ§a.
+Fonte Montserrat sob a SIL Open Font License (`marca/fontes/OFL.txt`). Detector de rosto YuNet (OpenCV Zoo), baixado na primeira execuêÂ§êÂ£o.
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Feito pelo [INEMA.CLUB](https://inema.club) ê¢â¬â IA na prêÂ¡tica, de graêÂ§a.
+
+---
+
+Projeto  - ARCKHÉe

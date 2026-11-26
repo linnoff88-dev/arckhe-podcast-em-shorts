@@ -1,4 +1,4 @@
-"""Testes congelados (rodada 4): transcrição real imperfeita e escolha de trechos. NÃO editar."""
+"""Testes congelados (rodada 4): transcriçêo real imperfeita e escolha de trechos. NêO editar."""
 import json
 import os
 import sys
@@ -53,10 +53,10 @@ class TEscolha(unittest.TestCase):
         self.raiz = nova_raiz()
 
     def test_comeca_no_meio_da_frase(self):
-        # Whisper às vezes não pontua: frase anterior sem ponto, próxima começa minúscula.
+        # Whisper às vezes nêo pontua: frase anterior sem ponto, próxima começa minúscula.
         frases = ["Hoje a conversa segue com outros temas da semana e alguns recados rápidos."] * 3 + [
             "e aí ficou tudo meio solto sem ponto nenhum aqui",
-            "mas ou seja você perde doze horas por semana copiando pedidos à mão.",
+            "mas ou seja você perde doze horas por semana copiando pedidos à mêo.",
             "Na verdade o problema é que ninguém mede esse tempo.",
             "Por exemplo, uma loja com três pessoas joga fora cinquenta horas por mês.",
             "Ou seja, meça antes de automatizar.",
@@ -70,14 +70,14 @@ class TEscolha(unittest.TestCase):
 
     def test_depende_da_tela(self):
         frases = ["Hoje a conversa segue com outros temas da semana e alguns recados rápidos."] * 2 + [
-            "Ó, vocês estão vendo aqui essa imagem aqui, deixa eu ver.",
+            "Ó, vocês estêo vendo aqui essa imagem aqui, deixa eu ver.",
             "Olha isso aqui na tela, vamos dar uma olhada nessa parte aqui embaixo.",
-            "Então clica aqui e depois aqui, e aqui aparece isso aqui.",
+            "Entêo clica aqui e depois aqui, e aqui aparece isso aqui.",
             "Deixa eu abrir de novo, ó, tá aqui, essa aqui é a outra coisa.",
         ] + ["Hoje a conversa segue com outros temas da semana e alguns recados rápidos."] * 2
         ep_sintetico(self.raiz, "t", frases)
         cands = json.loads(run("candidatos", "t", "--top", "5", "--json", raiz=self.raiz, check=0).stdout)
-        alvo = [c for c in cands if "vocês estão vendo" in c["texto"] or "clica aqui" in c["texto"]]
+        alvo = [c for c in cands if "vocês estêo vendo" in c["texto"] or "clica aqui" in c["texto"]]
         self.assertTrue(alvo)
         for c in alvo:
             self.assertIn("depende_tela", c["alertas"], c)
@@ -85,8 +85,8 @@ class TEscolha(unittest.TestCase):
     def test_nota_separa_denso_de_vazio(self):
         vazio = ["A gente foi conversando sobre várias coisas da semana e tal."] * 7
         denso = [
-            "Você sabia que noventa por cento das lojas ainda copia pedido à mão?",
-            "Mas na verdade o problema não é a ferramenta.",
+            "Você sabia que noventa por cento das lojas ainda copia pedido à mêo?",
+            "Mas na verdade o problema nêo é a ferramenta.",
             "O problema é que ninguém mede as doze horas perdidas por semana.",
             "Por exemplo, três pessoas jogam fora cinquenta horas por mês.",
             "Ou seja, meça antes de automatizar.",

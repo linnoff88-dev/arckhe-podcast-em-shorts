@@ -1,4 +1,4 @@
-"""Testes congelados (rodada 6): cabeça encostada no topo da webcam. NÃO editar."""
+"""Testes congelados (rodada 6): cabeça encostada no topo da webcam. NêO editar."""
 import json
 import os
 import re

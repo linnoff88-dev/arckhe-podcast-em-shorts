@@ -1,4 +1,4 @@
-"""Transforma uma instrução explícita ou última nota em regra pessoal."""
+"""Transforma uma instruçêo explícita ou última nota em regra pessoal."""
 import re
 from types import SimpleNamespace
 from .util import raiz, episodio, ler
@@ -12,7 +12,7 @@ def rodar(a):
         estado = ler(pasta / 'revisao.json')
         notas = estado.get(identificador, {}).get('notas', [])
         if not notas:
-            raise ValueError('Este clip não tem nota de revisão.')
+            raise ValueError('Este clip nêo tem nota de revisêo.')
         texto = notas[-1]['texto']
     if not texto or not texto.strip():
         raise ValueError('Informe o texto da regra ou --da-nota EP ID.')
