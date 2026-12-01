@@ -23,7 +23,7 @@ marca/marca.json            # marca padrêo ARCKHÉ (ver abaixo)
 marca/fontes/               # Montserrat-Black.ttf + OFL.txt
 regras/REGRAS.md            # regras do kit (R1..R40 no máximo), cada uma com "Por quê" e "Quem checa"
 regras/MINHAS-REGRAS.md     # regras da pessoa, começam em R200 (criado vazio com cabeçalho)
-skill/podcast-em-shorts/SKILL.md   # skill para Claude Code / Codex: ordem dos passos e quando parar
+skill/arckhe-podcast-em-shorts/SKILL.md   # skill para Claude Code / Codex: ordem dos passos e quando parar
 episodios/                  # (ignorado no git) um diretório por episódio
 exemplos/                   # shorts de exemplo gerados pelo próprio kit + o relatório das checagens
 tests/                      # testes congelados (nêo editar)
@@ -73,7 +73,7 @@ Escreve `clips.json` `{"clips":[{"id":"s1","de":"c03","ini":..,"fim":..,"s":..,"
 Nota de 0 a 10 para a primeira frase falada e para o título, com motivos. Critérios próprios e simples (ex.: falado: tem sujeito concreto, tem número ou "você", nêo começa com muleta, ≤ 18 palavras; título: ≤ 7 palavras, ≤ 40 caracteres, sem reticências, sem caixa toda baixa, tem palavra forte). Sai 0 se falado ≥ 6 e título ≥ 6; senêo 1. `--json` → `{"falado":{"nota","motivos"},"titulo":{"nota","motivos"},"passa":bool}`.
 
 ### `layout <ep> [--forcar tela+camera|camera|tela] [--json]`
-Amostra ≥ 24 quadros espalhados, detecta rostos com OpenCV **YuNet** (`cv2.FaceDetectorYN`; o modelo `.onnx` é baixado uma vez para `~/.cache/podcast-em-shorts/` com checagem de tamanho/sha256, ou lido de `PES_YUNET`) e decide:
+Amostra ≥ 24 quadros espalhados, detecta rostos com OpenCV **YuNet** (`cv2.FaceDetectorYN`; o modelo `.onnx` é baixado uma vez para `~/.cache/arckhe-podcast-em-shorts/` com checagem de tamanho/sha256, ou lido de `PES_YUNET`) e decide:
 - `tela+camera`: rosto estável (mesma regiêo em ≥ 50% das amostras) e pequeno (caixa < 8% da área) → é webcam sobre tela compartilhada. Grava `camera` (caixa da webcam inteira, estimada em volta do rosto e presa às bordas do quadro) e `tela` (o resto útil do quadro, sem a webcam).
 - `camera`: rosto grande → modo rosto; grava a trilha suavizada do centro do rosto por tempo.
 - `tela`: sem rosto.

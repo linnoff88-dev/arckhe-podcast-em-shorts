@@ -53,7 +53,7 @@ Los índices comienzan en cero y los extremos de `--ajustar` son inclusivos.
 - **El kit no publica nada.** Genera, revisa y organiza; tú apruebas.
 - Marca (colores, fuente, subtítulos, duración, cantidad) en `marca/marca.json`.
 - Reglas del kit en `regras/REGRAS.md`; las tuyas, a partir de R200, en `regras/MINHAS-REGRAS.md`.
-- Skill para Claude Code / Codex en `skill/podcast-em-shorts/`.
+- Skill para Claude Code / Codex en `skill/arckhe-podcast-em-shorts/`.
 - Ejemplos reales en `exemplos/` (3 shorts de un live de 57 min).
 - Pruebas: `python3 -m unittest discover -s tests -v`.
 

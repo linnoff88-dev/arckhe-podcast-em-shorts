@@ -48,7 +48,7 @@ Execuçêo final `python3 -m unittest discover -s tests -v` — saída 0,
 Todos os arquivos de `tests/`, exceto caches de execuçêo, foram comparados
 por SHA-256 antes/depois: idênticos.
 
-Evidências em `/home/nmaldaner/projetos/output/podcast-em-shorts/rodada10/`:
+Evidências em `/home/nmaldaner/projetos/output/arckhe-podcast-em-shorts/rodada10/`:
 `quadros.jpg`, quadros individuais, `inspecao.json`, hashes iniciais,
 logs do render, das seis checagens e das duas execuções da suíte.
 Falhas e correções mínimas registradas em `FALHAS.md`.
@@ -191,7 +191,7 @@ recusa antes de sobrescrever `work/palavras.json`.
 Execuçêo real:
 
 ```text
-python3 pes.py transcrever ia-superinteligente --de-json /home/nmaldaner/projetos/output/podcast-em-shorts/ep/tr/transcript.json
+python3 pes.py transcrever ia-superinteligente --de-json /home/nmaldaner/projetos/output/arckhe-podcast-em-shorts/ep/tr/transcript.json
 Transcriçêo: 6443 palavras
 4 palavras corrigidas
 ```
@@ -290,7 +290,7 @@ visual específica; nêo substituem detecçêo de rostos ou revisêo humana.
 Inspeçêo da folha de quadros de cada clip a 0,5, 7 e 14 s: topo com
 webcam desfocada, sem moldura branca, título acima da cabeça.
 
-Evidências locais em `/home/nmaldaner/projetos/output/podcast-em-shorts/rodada9/`:
+Evidências locais em `/home/nmaldaner/projetos/output/arckhe-podcast-em-shorts/rodada9/`:
 `quadros.jpg`, `inspecao.json`, logs do render, das seis checagens e da suíte.
 
 `python3 -m unittest discover -s tests -v` — **saída 0, 36/36 testes**,

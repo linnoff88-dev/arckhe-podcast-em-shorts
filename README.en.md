@@ -53,7 +53,7 @@ Indices start at zero, and the `--ajustar` endpoints are inclusive.
 - **The toolkit doesn’t publish anything.** It generates, checks, and organizes; you approve.
 - Branding (colors, font, captions, duration, quantity) in `marca/marca.json`.
 - Toolkit rules in `regras/REGRAS.md`; your rules, starting at R200, in `regras/MINHAS-REGRAS.md`.
-- Skill for Claude Code / Codex in `skill/podcast-em-shorts/`.
+- Skill for Claude Code / Codex in `skill/arckhe-podcast-em-shorts/`.
 - Real examples in `exemplos/` (3 shorts from a 57-minute livestream).
 - Tests: `python3 -m unittest discover -s tests -v`.
 
