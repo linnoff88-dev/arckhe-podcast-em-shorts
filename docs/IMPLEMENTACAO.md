@@ -9,7 +9,7 @@ Sem commit, push, API paga ou cópia de `_referencia`.
 O preenchimento desfocado da rodada 9 ainda mostrava um vulto da cabeça
 no topo de s3 a partir de aproximadamente 10 s. `pes/render.py` substitui
 essa camada por uma fonte `color` de 1080×960 com `cores.fundo` da marca
-(`#0c0c10`), sem receber nenhum pixel da webcam. O degradê vertical mantém
+(`#0a0a14`), sem receber nenhum pixel da webcam. O degradê vertical mantém
 a crominância e varia a luminância de 100% no topo a 115% na base,
 sem escurecer a cor da marca até parecer uma faixa preta.
 

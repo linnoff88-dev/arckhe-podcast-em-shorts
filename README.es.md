@@ -1,6 +1,6 @@
 # podcast-em-shorts
 
-[![Tu live se convierte en shorts](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Tu live se convierte en shorts](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-podcast-em-shorts/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ podcast-em-shorts es un kit gratuito en Python que transforma una grabación lar
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-podcast-em-shorts/guia/es/**
 
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/linnoff88-dev/podcast-em-shorts
+git clone https://github.com/linnoff88-dev/arckhe-podcast-em-shorts
 cd podcast-em-shorts
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt faster-whisper

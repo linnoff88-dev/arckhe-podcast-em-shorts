@@ -38,7 +38,7 @@ Episódio: `episodios/<ep>/raw/video.mp4`, `episodios/<ep>/ep.json`, `work/`, `c
 ```json
 {
   "nome": "ARCKHÉ AI", "arroba": "@ARCKHÉ AI",
-  "cores": {"fundo": "#0c0c10", "texto": "#FFFFFF", "destaque": "#FACC15", "contorno": "#000000"},
+  "cores": {"fundo": "#0a0a14", "texto": "#FFFFFF", "destaque": "#FACC15", "contorno": "#000000"},
   "fonte": "marca/fontes/Montserrat-Black.ttf",
   "legenda": {"max_palavras": 3, "max_caracteres": 22, "tamanho": 72, "contorno": 8},
   "duracao": {"min": 20, "max": 59},
