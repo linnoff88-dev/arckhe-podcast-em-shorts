@@ -63,4 +63,4 @@ Fuente Montserrat bajo la SIL Open Font License (`marca/fontes/OFL.txt`). Detect
 
 ---
 
-Hecho por [ARCKHÉ AI](https://ARCKHÉ AI) — IA en la práctica, gratis.
+Hecho por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/) — IA en la práctica, gratis.

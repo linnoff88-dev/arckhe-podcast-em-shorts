@@ -63,4 +63,4 @@ Montserrat font under the SIL Open Font License (`marca/fontes/OFL.txt`). YuNet 
 
 ---
 
-Made by [ARCKHÉ AI](https://ARCKHÉ AI) — practical AI, free of charge.
+Made by [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/) — practical AI, free of charge.
