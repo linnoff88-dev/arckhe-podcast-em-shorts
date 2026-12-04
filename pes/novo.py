@@ -1,4 +1,4 @@
-"""Importaçêo preservando o original, inclusive ao refazer o cadastro."""
+"""Importação preservando o original, inclusive ao refazer o cadastro."""
 import shutil
 from fractions import Fraction
 from pathlib import Path
@@ -12,7 +12,7 @@ def rodar(a):
         raise ValueError('Episódio já existe; use --forcar para atualizar o cadastro.')
     destino = pasta / 'raw/video.mp4'
     if destino.exists() and destino.resolve() != origem:
-        # Forçar nunca substitui a gravaçêo: apenas recadastra a mesma mídia.
+        # Forçar nunca substitui a gravação: apenas recadastra a mesma mídia.
         import hashlib
         def resumo(p):
             h = hashlib.sha256()

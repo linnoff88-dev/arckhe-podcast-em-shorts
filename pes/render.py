@@ -106,7 +106,7 @@ def recorte_camera(lay, c, m, pasta_marca):
     ch = par(min(y1-y0, (944-dy)/escala))
     cw = min(x1-x0, par(1080/escala))
     if ch < fy-y0+fh or cw < fw:
-        raise ValueError('Webcam sem espaço para título seguro e cabeça inteira; ajuste a gravaçêo.')
+        raise ValueError('Webcam sem espaço para título seguro e cabeça inteira; ajuste a gravação.')
     # Ancorar no topo preserva o cabelo mesmo quando a pessoa se levanta.
     cy = y0
     cx = max(x0, min(x1-cw, int((fx+fw/2-cw/2) // 2)*2))
@@ -139,7 +139,7 @@ def geometria(lay, c, m, pasta_marca=None):
             baixo = (f'[srcbaixo]{filtro_corte(lay["tela"])},'
                      f"crop={crop_w}:{crop_h}:x='{ex}':y='{ey}',scale=1080:820[baixo]")
         # Folga sem imagem: degradê da marca, sem silhuetas da webcam.
-        # Se há imagem desde y=0, preservá-la opaca; senêo, mesclar em 40 px.
+        # Se há imagem desde y=0, preservá-la opaca; senão, mesclar em 40 px.
         transicao = (",format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':"
                      "cr='cr(X,Y)':a='255*clip(Y/40,0,1)'" if dy > 0 else '')
         cima = (f'color=c={fundo}:s=1080x960:r=30,'
@@ -160,7 +160,7 @@ def geometria(lay, c, m, pasta_marca=None):
         crop_w = par(total_h * 9 / 16)
         fx, fy, fw, fh = face
         if crop_w < fw * 1.5:
-            raise ValueError('Rosto grande demais para recorte seguro; ajuste a gravaçêo.')
+            raise ValueError('Rosto grande demais para recorte seguro; ajuste a gravação.')
         pad_w = max(largura, crop_w)
         deslocamento = (pad_w - largura) // 2
         expr = pan(lay, c, crop_w) if crop_w <= largura else '0'

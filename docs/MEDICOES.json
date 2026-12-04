@@ -46,6 +46,6 @@
   },
   "outros_layouts": {
     "tela": "quadros e conteúdo OK com vídeo sintético de movimento e áudio",
-    "camera": "render e cabeça inteira OK; YuNet confundiu mêo com rosto em 16,0 s; rosto_legenda reprovado"
+    "camera": "render e cabeça inteira OK; YuNet confundiu mão com rosto em 16,0 s; rosto_legenda reprovado"
   }
 }

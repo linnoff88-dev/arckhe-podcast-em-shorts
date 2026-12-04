@@ -1,4 +1,4 @@
-"""Verifica fronteiras, continuidade, duraçêo e chamadas no texto selecionado."""
+"""Verifica fronteiras, continuidade, duração e chamadas no texto selecionado."""
 import json
 from .util import palavras, clip, marca, episodio, fim_frase, salvar
 from .candidatos import sinais

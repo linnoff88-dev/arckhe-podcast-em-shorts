@@ -1,4 +1,4 @@
-"""Testes congelados (rodada 8): área segura do topo e transcriçêo sem PyAV. NêO editar."""
+"""Testes congelados (rodada 8): área segura do topo e transcrição sem PyAV. NêO editar."""
 import json
 import os
 import sys

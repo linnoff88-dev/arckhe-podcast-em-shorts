@@ -35,7 +35,7 @@ def medir(texto, m, raiz, tamanho, y, max_largura=None):
             break
         tamanho -= 1
     if w > limite:
-        raise ValueError('Texto nêo cabe na área segura.')
+        raise ValueError('Texto não cabe na área segura.')
     # Métrica tipográfica completa, incluindo contorno e descendentes.
     subida, descida = f.getmetrics()
     h = subida + descida + 2 * margem
@@ -69,7 +69,7 @@ def titulo_linhas(texto, m, raiz):
             linhas = min(opcoes, key=lambda par: max(f.getlength(t) for t in par))
             if max(f.getlength(t) for t in linhas) <= 920:
                 return list(linhas), tam
-    raise ValueError('Título nêo cabe em duas linhas com fonte de 80 px.')
+    raise ValueError('Título não cabe em duas linhas com fonte de 80 px.')
 
 
 def criar(pal, c, lay, rosto, m, raiz, destino):

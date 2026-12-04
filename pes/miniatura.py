@@ -1,4 +1,4 @@
-"""Miniatura local do short, compartilhada pelo render e pela revisêo."""
+"""Miniatura local do short, compartilhada pelo render e pela revisão."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from .util import executar
@@ -19,4 +19,4 @@ def gerar(video, forcar=False):
             if quadro.is_file() and quadro.stat().st_size:
                 quadro.replace(jpg)
                 return jpg
-    raise RuntimeError('Nêo foi possível gerar miniatura: ' + str(video))
+    raise RuntimeError('Não foi possível gerar miniatura: ' + str(video))

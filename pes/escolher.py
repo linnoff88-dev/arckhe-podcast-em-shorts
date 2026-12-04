@@ -1,4 +1,4 @@
-"""Seleçêo explícita e ajuste contínuo por índices de palavra."""
+"""Seleção explícita e ajuste contínuo por índices de palavra."""
 import re
 from .util import episodio, ler, salvar, palavras
 
@@ -43,9 +43,9 @@ def rodar(a):
                         s=pal[ini]['s'], e=pal[fim]['e'], titulo=titulo))
     validos = {c['id'] for c in out}
     if (set(titulos) | set(ajustes)) - validos:
-        raise ValueError('Título ou ajuste cita clip que nêo foi escolhido.')
+        raise ValueError('Título ou ajuste cita clip que não foi escolhido.')
     salvar(pasta / 'clips.json', {'clips': out})
-    # Uma seleçêo nova exige uma decisêo humana nova, mesmo reutilizando s1.
+    # Uma seleção nova exige uma decisão humana nova, mesmo reutilizando s1.
     salvar(pasta / 'revisao.json', {})
     print('Escolhidos:', ', '.join(c['id'] for c in out))
     return 0

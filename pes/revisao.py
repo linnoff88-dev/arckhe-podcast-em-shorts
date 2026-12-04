@@ -1,4 +1,4 @@
-"""Revisêo humana local, arquivos com Range e decisões persistentes."""
+"""Revisão humana local, arquivos com Range e decisões persistentes."""
 import html
 import json
 import mimetypes
@@ -29,8 +29,8 @@ def pagina(a, estatico=False):
                 testes.append(f'<li>{tipo}: <strong>{resultado}</strong><details><summary>Ver resultados</summary>'
                               f'<pre>{esc(json.dumps(r["itens"], ensure_ascii=False, indent=2))}</pre></details></li>')
             else:
-                testes.append(f'<li>{tipo}: ainda nêo verificado</li>')
-        nota = candidatos.get(c['de'], {}).get('nota', 'nêo disponível')
+                testes.append(f'<li>{tipo}: ainda não verificado</li>')
+        nota = candidatos.get(c['de'], {}).get('nota', 'não disponível')
         st = estado.get(identificador, {})
         notas = ''.join('<li>' + esc(n['texto']) + '</li>' for n in st.get('notas', []))
         video = ('clips/' if estatico else '/video/') + identificador + '.mp4'
@@ -38,9 +38,9 @@ def pagina(a, estatico=False):
         oculto = 'hidden' if (pasta / 'clips' / (identificador + '.mp4')).is_file() else ''
         desabilitado = 'disabled' if estatico else ''
         secoes.append(f'''<article id="{identificador}"><div class="midia"><video controls preload="metadata" playsinline src="{video}" poster="{poster}" aria-label="Vídeo {identificador}" onerror="this.nextElementSibling.hidden=false"></video>
-<p class="erro-video" role="status" {oculto}>vídeo nêo encontrado: clips/{identificador}.mp4</p></div>
+<p class="erro-video" role="status" {oculto}>vídeo não encontrado: clips/{identificador}.mp4</p></div>
 <div class="decisao"><h2>{esc(c['titulo'])}</h2><p>{identificador} · {c['e']-c['s']:.1f} s · Nota do candidato: {nota}</p>
-<ul class="checagens">{''.join(testes)}</ul><p class="status" role="status">{esc(st.get('status', 'Aguardando revisêo'))}</p>
+<ul class="checagens">{''.join(testes)}</ul><p class="status" role="status">{esc(st.get('status', 'Aguardando revisão'))}</p>
 <label for="nota-{identificador}">O que ficou bom ou precisa mudar?</label><textarea id="nota-{identificador}" rows="3" maxlength="4000"></textarea>
 <div class="acoes"><button data-acao="aprovar" {desabilitado}>Aprovar</button><button data-acao="refazer" {desabilitado}>Refazer</button></div>
 <details><summary>Notas anteriores</summary><ul class="notas">{notas or '<li>Sem notas.</li>'}</ul></details></div></article>''')
@@ -59,14 +59,14 @@ button[data-acao=aprovar]{background:var(--destaque);color:var(--contorno);borde
     css += f"@font-face{{font-family:RevisaoMarca;src:url('{fonte_url}');font-display:swap}}"
     js = '''document.querySelectorAll('button[data-acao]').forEach(b=>b.onclick=async()=>{
 const art=b.closest('article'),status=art.querySelector('.status'),bs=art.querySelectorAll('button');
-bs.forEach(x=>x.disabled=true);status.textContent='Salvando decisêo…';
+bs.forEach(x=>x.disabled=true);status.textContent='Salvando decisão…';
 try{const r=await fetch('/api/acao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:art.id,acao:b.dataset.acao,nota:art.querySelector('textarea').value})});
 if(!r.ok)throw Error(await r.text());const dados=await r.json();status.textContent=dados[art.id].status;
 const lista=art.querySelector('.notas');lista.replaceChildren();dados[art.id].notas.forEach(n=>{const li=document.createElement('li');li.textContent=n.texto;lista.append(li)});art.querySelector('textarea').value='';
-}catch(e){status.textContent='Nêo foi possível salvar. Tente novamente: '+e.message}finally{bs.forEach(x=>x.disabled=false)}});'''
-    aviso = 'Visualizaçêo estática: abra o servidor de revisêo para registrar decisões.' if estatico else 'Assista e ouça o corte inteiro antes de decidir. As checagens nêo substituem sua revisêo.'
+}catch(e){status.textContent='Não foi possível salvar. Tente novamente: '+e.message}finally{bs.forEach(x=>x.disabled=false)}});'''
+    aviso = 'Visualização estática: abra o servidor de revisão para registrar decisões.' if estatico else 'Assista e ouça o corte inteiro antes de decidir. As checagens não substituem sua revisão.'
     return f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Revisêo · {esc(a.ep)}</title><style>{css}</style><main><h1>Revisêo de {esc(a.ep)}</h1><p>{aviso}</p>
+<title>Revisão · {esc(a.ep)}</title><style>{css}</style><main><h1>Revisão de {esc(a.ep)}</h1><p>{aviso}</p>
 {''.join(secoes) or '<p>Nenhum corte escolhido. Use escolher e render antes de revisar.</p>'}</main><script>{'' if estatico else js}</script></html>'''
 
 
@@ -115,10 +115,10 @@ def rodar(a):
             extensao = '.jpg' if url.endswith('.jpg') else '.mp4'
             nome = url.removeprefix('/video/').removesuffix(extensao)
             if url != '/video/' + nome + extensao or nome not in lista:
-                return self.responder(404, 'Arquivo nêo encontrado.', 'text/plain; charset=utf-8')
+                return self.responder(404, 'Arquivo não encontrado.', 'text/plain; charset=utf-8')
             caminho = pasta / 'clips' / (nome + extensao)
             if not caminho.exists():
-                return self.responder(404, 'vídeo nêo encontrado: ' + caminho.name, 'text/plain; charset=utf-8')
+                return self.responder(404, 'vídeo não encontrado: ' + caminho.name, 'text/plain; charset=utf-8')
             total = caminho.stat().st_size
             inicio, fim, status = 0, total - 1, 200
             pedido_range = self.headers.get('Range')
@@ -164,7 +164,7 @@ def rodar(a):
                 return self.responder(404, '{}')
             origem = self.headers.get('Origin')
             if origem and origem != 'http://' + self.headers.get('Host', ''):
-                return self.responder(403, 'Origem nêo permitida.')
+                return self.responder(403, 'Origem não permitida.')
             try:
                 tamanho = int(self.headers.get('Content-Length', 0))
                 if not 0 < tamanho <= 16384:
@@ -172,7 +172,7 @@ def rodar(a):
                 dados = json.loads(self.rfile.read(tamanho))
                 identificador, acao, nota = dados['id'], dados['acao'], dados.get('nota', '')
                 if identificador not in lista or acao not in ('aprovar', 'refazer'):
-                    raise ValueError('Clip ou açêo inválidos.')
+                    raise ValueError('Clip ou ação inválidos.')
                 if not isinstance(nota, str) or len(nota) > 4000:
                     raise ValueError('Nota inválida.')
                 with trava:

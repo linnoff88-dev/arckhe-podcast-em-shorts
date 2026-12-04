@@ -1,4 +1,4 @@
-"""Inspeçêo audiovisual por amostragem e detecçêo real de rostos YuNet."""
+"""Inspeção audiovisual por amostragem e detecção real de rostos YuNet."""
 import json
 import math
 import re
@@ -27,7 +27,7 @@ def verificar(a):
                             '-vn', '-af', 'volumedetect', '-f', 'null', '-'],
                            capture_output=True, text=True, timeout=120)
         if p.returncode:
-            raise RuntimeError('Nêo foi possível medir áudio: ' + p.stderr[-1000:])
+            raise RuntimeError('Não foi possível medir áudio: ' + p.stderr[-1000:])
         achado = re.search(r'mean_volume:\s*(-?\d+(?:\.\d+)?|-?inf) dB', p.stderr)
         if achado:
             media = float(achado.group(1))

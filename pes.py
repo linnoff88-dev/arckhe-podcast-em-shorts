@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def parser():
-    p = argparse.ArgumentParser(description='Um episódio local em shorts para revisêo humana.')
+    p = argparse.ArgumentParser(description='Um episódio local em shorts para revisão humana.')
     p.add_argument('--raiz', default=str(Path(__file__).resolve().parent))
     subs = p.add_subparsers(dest='comando', required=True)
     modulos = {'checar-quadros': 'quadros', 'checar-conteudo': 'conteudo', 'regra': 'regras'}
@@ -62,7 +62,7 @@ def parser():
         if nome == 'regra':
             s.add_argument('texto', nargs='?')
             s.add_argument('--quem', choices=['quadros', 'conteudo', 'olho'], default='olho')
-            s.add_argument('--por-que', default='Observaçêo da pessoa revisora.')
+            s.add_argument('--por-que', default='Observação da pessoa revisora.')
             s.add_argument('--da-nota', nargs=2, metavar=('EP', 'ID'))
         if nome in ('candidatos', 'gancho', 'layout', 'checar-quadros', 'checar-conteudo'):
             s.add_argument('--json', action='store_true')

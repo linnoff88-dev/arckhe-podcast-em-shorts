@@ -1,4 +1,4 @@
-"""YuNet em CPU: download público verificado e detecçêo em pixels da origem."""
+"""YuNet em CPU: download público verificado e detecção em pixels da origem."""
 
 import hashlib
 import os
@@ -18,7 +18,7 @@ URL = ('https://media.githubusercontent.com/media/opencv/opencv_zoo/'
 
 
 def conferir(caminho):
-    """Recusa inclusive caminhos sobrescritos que nêo sejam o modelo esperado."""
+    """Recusa inclusive caminhos sobrescritos que não sejam o modelo esperado."""
     caminho = Path(caminho)
     if caminho.stat().st_size != TAMANHO:
         raise ValueError('Tamanho incorreto do modelo YuNet: ' + str(caminho))
@@ -29,7 +29,7 @@ def conferir(caminho):
 
 
 def caminho_modelo(baixar=True):
-    """Só baixa na ausência do cache; arquivo corrompido exige intervençêo."""
+    """Só baixa na ausência do cache; arquivo corrompido exige intervenção."""
     alternativo = os.environ.get('PES_YUNET')
     if alternativo:
         return conferir(Path(alternativo).expanduser())
@@ -56,10 +56,10 @@ def caminho_modelo(baixar=True):
 
 
 def geometria_valida(face):
-    """Confere os cinco pontos YuNet na escala original da detecçêo.
+    """Confere os cinco pontos YuNet na escala original da detecção.
 
-    Tolera inclinaçêo moderada e assimetria; nêo depende da posiçêo no vídeo.
-    A caixa sozinha nêo distingue uma mêo de uma face.
+    Tolera inclinação moderada e assimetria; não depende da posição no vídeo.
+    A caixa sozinha não distingue uma mão de uma face.
     """
     if len(face) != 15 or not np.isfinite(face).all():
         return False
@@ -105,8 +105,8 @@ class Detector:
         if faces is None:
             return []
         # A face principal é a de maior confiança com anatomia plausível.
-        # Secundárias exigem confiança maior, mas nêo precisam esperar uma trilha:
-        # um segundo rosto real deve ser protegido desde a primeira apariçêo.
+        # Secundárias exigem confiança maior, mas não precisam esperar uma trilha:
+        # um segundo rosto real deve ser protegido desde a primeira aparição.
         faces = sorted((f for f in faces if geometria_valida(f) and f[14] >= .65),
                        key=lambda f: -float(f[14]))
         caixas = []

@@ -1,4 +1,4 @@
-"""Testes congelados (rodada 5): mêo perto do rosto nêo é rosto. NêO editar."""
+"""Testes congelados (rodada 5): mão perto do rosto não é rosto. NêO editar."""
 import json
 import os
 import sys
