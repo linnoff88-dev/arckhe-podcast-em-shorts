@@ -1,6 +1,6 @@
 # podcast-em-shorts
 
-[![Your livestream becomes shorts](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-podcast-em-shorts/guia/en/)
+[![Your livestream becomes shorts](https://linnoff88-dev.github.io/arckhe-podcast-em-shorts/guia/)](https://linnoff88-dev.github.io/arckhe-podcast-em-shorts/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
